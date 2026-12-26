@@ -6,32 +6,33 @@ import { Terminal } from 'lucide-react';
 const CATEGORIES = [
   {
     title: 'FRONTEND',
-    skills: ['React 18', 'Next.js 16', 'TypeScript', 'Framer Motion', 'GSAP', 'Tailwind'],
+    skills: ['React', 'Next.js', 'TypeScript', 'Three.js', 'Tailwind', 'Framer Motion'],
   },
   {
     title: 'BACKEND',
-    skills: ['Node.js', 'Supabase', 'PostgreSQL', 'REST APIs', 'Edge Functions'],
+    skills: ['Node.js', 'PostgreSQL', 'MySQL', 'SQLite', 'Supabase', 'REST APIs'],
   },
   {
-    title: 'SYSTEMS',
-    skills: ['C++', 'SFML', 'OOP', 'NEAT AI', 'FFT / DSP', 'Perlin Noise'],
+    title: 'SYSTEMS & AI',
+    skills: ['C++17', 'Python', 'Java', 'Multi-Agent AI', 'ML / NumPy', 'Linux'],
   },
   {
     title: 'TOOLS & DEVOPS',
-    skills: ['Git', 'Vercel', 'Python', 'scikit-learn', 'LaTeX', 'Docker'],
+    skills: ['Git', 'GitHub Actions', 'Playwright', 'JUnit 5', 'Maven', 'Vercel'],
   },
 ];
 
-const SQL_SNIPPET = `-- Two-Factor Auth Schema · Ahmad Ali Shah
+const SQL_SNIPPET = `-- Engineer Profile · Ahmad Ali Shah
 
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 
-CREATE TABLE public.users (
-  id           UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  email        VARCHAR(255) UNIQUE NOT NULL,
-  totp_secret  TEXT,
-  totp_enabled BOOLEAN DEFAULT FALSE,
-  created_at   TIMESTAMPTZ DEFAULT NOW()
+CREATE TABLE public.engineers (
+  id          UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  name        TEXT NOT NULL DEFAULT 'Ahmad Ali Shah',
+  institution TEXT NOT NULL DEFAULT 'FAST-NUCES Islamabad',
+  role        TEXT NOT NULL DEFAULT 'GDGoC Vice Head of Web Dev',
+  focus       TEXT NOT NULL DEFAULT 'Systems, AI & Full-Stack',
+  created_at  TIMESTAMPTZ DEFAULT NOW()
 );`;
 
 export default function SkillsSection() {

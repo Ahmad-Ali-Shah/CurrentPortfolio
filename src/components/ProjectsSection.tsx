@@ -139,11 +139,8 @@ function WatchParallax() {
         </div>
         <div className="flex flex-wrap gap-3 pt-2">
           <LinkBtn href="https://watch-parallex-ruby.vercel.app/" icon={<ExternalLink size={13} />} label="Live Demo" />
-          <LinkBtn icon={<GithubIcon size={13} />} label="GitHub Repo" placeholder />
+          <LinkBtn href="https://github.com/Ahmad-Ali-Shah" icon={<GithubIcon size={13} />} label="GitHub Profile" />
         </div>
-        <p className="text-xs" style={{ color: 'rgba(226,232,240,0.3)', fontFamily: 'JetBrains Mono, monospace' }}>
-          ⚠ GitHub repo URL unconfirmed — confirm with Ahmad before publishing.
-        </p>
       </div>
     </div>
   );

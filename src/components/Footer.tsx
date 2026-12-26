@@ -9,21 +9,21 @@ export default function Footer() {
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
         <div>
           <p className="text-xs tracking-[0.4em] uppercase mb-1" style={{ color: 'rgba(255,255,255,0.6)', fontFamily: 'JetBrains Mono, monospace' }}>
-            A. / ONE WANT
+            FAST-NUCES · GDGOC
           </p>
           <p className="font-bold text-lg" style={{ fontFamily: 'Outfit, sans-serif', color: '#ffffff' }}>
             Ahmad Ali Shah
           </p>
           <p className="text-xs mt-1" style={{ color: 'rgba(255,255,255,0.5)' }}>
-            Full-Stack Developer · FAST-NUCES Islamabad
+            Systems, AI &amp; Full-Stack Engineer · Islamabad, Pakistan
           </p>
         </div>
 
         <div className="flex items-center gap-4">
           {[
             { href: 'https://github.com/Ahmad-Ali-Shah', icon: <GithubIcon size={16} />, label: 'GitHub' },
-            { href: 'https://www.linkedin.com/in/ahmad-ali-shah/', icon: <ExternalLink size={16} />, label: 'LinkedIn' },
-            { href: 'mailto:ahmad@onewant.dev', icon: <Mail size={16} />, label: 'Email' },
+            { href: 'https://linkedin.com/in/ahmad-ali-fastianstarhash', icon: <ExternalLink size={16} />, label: 'LinkedIn' },
+            { href: 'mailto:codesahmad46@gmail.com', icon: <Mail size={16} />, label: 'Email' },
           ].map(({ href, icon, label }) => (
             <motion.a
               key={label}

@@ -28,21 +28,21 @@ const GHOST_BTN: React.CSSProperties = {
 };
 
 const SKILLS = [
-  { t: 'FRONTEND', s: ['React 18', 'Next.js 16', 'TypeScript', 'Framer Motion', 'GSAP', 'Tailwind'] },
-  { t: 'BACKEND', s: ['Node.js', 'Supabase', 'PostgreSQL', 'REST APIs', 'Edge Functions'] },
-  { t: 'SYSTEMS', s: ['C++', 'SFML', 'OOP', 'NEAT AI', 'FFT / DSP', 'Perlin Noise'] },
-  { t: 'TOOLS', s: ['Git', 'Vercel', 'Python', 'scikit-learn', 'LaTeX', 'Docker'] },
+  { t: 'FRONTEND', s: ['React', 'Next.js', 'TypeScript', 'Three.js', 'Tailwind', 'Framer Motion'] },
+  { t: 'BACKEND', s: ['Node.js', 'PostgreSQL', 'MySQL', 'SQLite', 'Supabase', 'REST APIs'] },
+  { t: 'SYSTEMS & AI', s: ['C++17', 'Python', 'Java', 'Multi-Agent AI', 'ML / NumPy', 'Linux'] },
+  { t: 'TOOLS', s: ['Git', 'GitHub Actions', 'Playwright', 'JUnit 5', 'Maven', 'Vercel'] },
 ];
 
-const FULL_SQL = `-- Two-Factor Auth & Edge Architecture
+const FULL_SQL = `-- Engineer Profile · Ahmad Ali Shah
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 
 CREATE TABLE public.engineers (
   id          UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   name        TEXT NOT NULL DEFAULT 'Ahmad Ali Shah',
-  institution TEXT NOT NULL DEFAULT 'FAST-NUCES',
-  specialty   TEXT NOT NULL DEFAULT 'Full-Stack & C++',
-  totp_2fa    BOOLEAN DEFAULT TRUE
+  institution TEXT NOT NULL DEFAULT 'FAST-NUCES Islamabad',
+  role        TEXT NOT NULL DEFAULT 'GDGoC Vice Head of Web Dev',
+  focus       TEXT NOT NULL DEFAULT 'Systems, AI & Full-Stack'
 );`;
 
 function NamePrompt({ onSubmit }: { onSubmit: (n: string) => void }) {
@@ -305,7 +305,7 @@ export default function HeroIntro() {
               letterSpacing: '0.45em', color: 'rgba(255,255,255,0.7)',
               textTransform: 'uppercase', marginTop: 16,
             }}>
-              Full-Stack &amp; Systems Architect · FAST-NUCES
+              Systems, AI &amp; Full-Stack Engineer · FAST-NUCES Islamabad
             </p>
             <p style={{
               fontFamily: mono, fontSize: '10px',
@@ -334,7 +334,7 @@ export default function HeroIntro() {
               fontSize: 'clamp(1.6rem, 4vw, 2.8rem)', color: '#ffffff',
               textShadow: '0 2px 40px rgba(0,0,0,0.98)', lineHeight: 1.2, margin: 0,
             }}>
-              Scroll to reveal engineering stack and live project demonstrations
+              CS at FAST-NUCES · Vice Head of Web Dev at GDGoC · Building systems, AI tools, and modern web apps
             </h2>
           </div>
 
@@ -392,15 +392,15 @@ export default function HeroIntro() {
 
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.8rem', marginBottom: '1rem' }}>
                 <div style={{ background: 'rgba(255,255,255,0.05)', borderRadius: '0.65rem', padding: '0.8rem' }}>
-                  <p style={{ fontFamily: outfit, fontWeight: 900, fontSize: '1.5rem', color: '#fff', margin: 0 }}>4</p>
-                  <p style={{ fontFamily: mono, fontSize: '9px', color: 'rgba(255,255,255,0.5)', margin: 0 }}>Featured Repos</p>
+                  <p style={{ fontFamily: outfit, fontWeight: 900, fontSize: '1.5rem', color: '#fff', margin: 0 }}>13</p>
+                  <p style={{ fontFamily: mono, fontSize: '9px', color: 'rgba(255,255,255,0.5)', margin: 0 }}>Public Repos</p>
                 </div>
                 <div style={{ background: 'rgba(255,255,255,0.05)', borderRadius: '0.65rem', padding: '0.8rem' }}>
-                  <p style={{ fontFamily: outfit, fontWeight: 900, fontSize: '1.5rem', color: '#fff', margin: 0 }}>100%</p>
-                  <p style={{ fontFamily: mono, fontSize: '9px', color: 'rgba(255,255,255,0.5)', margin: 0 }}>Open Source</p>
+                  <p style={{ fontFamily: outfit, fontWeight: 900, fontSize: '1.5rem', color: '#fff', margin: 0 }}>439</p>
+                  <p style={{ fontFamily: mono, fontSize: '9px', color: 'rgba(255,255,255,0.5)', margin: 0 }}>Commits (1Y)</p>
                 </div>
                 <div style={{ background: 'rgba(255,255,255,0.05)', borderRadius: '0.65rem', padding: '0.8rem' }}>
-                  <p style={{ fontFamily: outfit, fontWeight: 900, fontSize: '1.5rem', color: '#fff', margin: 0 }}>C++ / TS</p>
+                  <p style={{ fontFamily: outfit, fontWeight: 900, fontSize: '1.5rem', color: '#fff', margin: 0 }}>C++ · Py · TS</p>
                   <p style={{ fontFamily: mono, fontSize: '9px', color: 'rgba(255,255,255,0.5)', margin: 0 }}>Primary Stack</p>
                 </div>
               </div>
@@ -422,24 +422,23 @@ export default function HeroIntro() {
               <div style={GLASS}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
                   <Sparkles size={14} color="#f59e0b" />
-                  <span style={{ fontFamily: mono, fontSize: '10px', color: '#f59e0b', textTransform: 'uppercase', letterSpacing: '0.2em' }}>Project 01 · Flagship</span>
+                  <span style={{ fontFamily: mono, fontSize: '10px', color: '#f59e0b', textTransform: 'uppercase', letterSpacing: '0.2em' }}>Project 01 : AI Agents</span>
                 </div>
-                <h3 style={{ fontFamily: outfit, fontWeight: 800, fontSize: '1.25rem', color: '#fff', marginBottom: 6 }}>Zero-G Cheeseburger</h3>
-                <p style={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.7)', lineHeight: 1.5, marginBottom: 12 }}>201-frame HTML5 Canvas scroll-scrubbing with Lenis inertia and ASCII torch lens scanner.</p>
+                <h3 style={{ fontFamily: outfit, fontWeight: 800, fontSize: '1.25rem', color: '#fff', marginBottom: 6 }}>TODO SE</h3>
+                <p style={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.7)', lineHeight: 1.5, marginBottom: 12 }}>Helps developers plan, design, and ship software faster with AI agents at a fraction of typical cost.</p>
                 <div style={{ display: 'flex', gap: 8 }}>
-                  <a href="https://burger-shop-scrolling-effect.vercel.app/" target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ fontSize: '0.75rem', padding: '0.4rem 0.9rem' }}><ExternalLink size={12}/> Live Demo</a>
-                  <a href="https://github.com/Ahmad-Ali-Shah/BurgerShopScrollingEffect" target="_blank" rel="noopener noreferrer" style={GHOST_BTN}><GithubIcon size={12}/> Code</a>
+                  <a href="https://github.com/Ahmad-Ali-Shah/TODO-SE" target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ fontSize: '0.75rem', padding: '0.4rem 0.9rem' }}><GithubIcon size={12}/> Code</a>
                 </div>
               </div>
 
               <div style={GLASS}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
                   <Code size={14} color="#c084fc" />
-                  <span style={{ fontFamily: mono, fontSize: '10px', color: '#c084fc', textTransform: 'uppercase', letterSpacing: '0.2em' }}>Project 02 · Horology</span>
+                  <span style={{ fontFamily: mono, fontSize: '10px', color: '#c084fc', textTransform: 'uppercase', letterSpacing: '0.2em' }}>Project 02 : Systems</span>
                 </div>
-                <h3 style={{ fontFamily: outfit, fontWeight: 800, fontSize: '1.25rem', color: '#fff', marginBottom: 6 }}>Calibre 04 Watch</h3>
-                <p style={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.7)', lineHeight: 1.5, marginBottom: 12 }}>81-frame 3D exploded watch movement with step-indexed mechanism breakdown.</p>
-                <a href="https://watch-parallex-ruby.vercel.app/" target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ fontSize: '0.75rem', padding: '0.4rem 0.9rem' }}><ExternalLink size={12}/> Live Demo</a>
+                <h3 style={{ fontFamily: outfit, fontWeight: 800, fontSize: '1.25rem', color: '#fff', marginBottom: 6 }}>NetShield</h3>
+                <p style={{ fontSize: '0.78rem', color: 'rgba(255,255,255,0.7)', lineHeight: 1.5, marginBottom: 12 }}>Lets exam halls monitor connected devices and block unauthorized internet access in real time.</p>
+                <a href="https://github.com/Ahmad-Ali-Shah/SDA-Project-backlog" target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ fontSize: '0.75rem', padding: '0.4rem 0.9rem' }}><GithubIcon size={12}/> Code</a>
               </div>
             </div>
           </div>
@@ -454,11 +453,11 @@ export default function HeroIntro() {
             <div style={{ ...GLASS, maxWidth: '420px', width: '90%' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
                 <Cpu size={14} color="#f87171" />
-                <span style={{ fontFamily: mono, fontSize: '10px', color: '#f87171', textTransform: 'uppercase', letterSpacing: '0.2em' }}>Project 03 · C++ SFML</span>
+                <span style={{ fontFamily: mono, fontSize: '10px', color: '#f87171', textTransform: 'uppercase', letterSpacing: '0.2em' }}>Project 03 : C++ Systems</span>
               </div>
-              <h3 style={{ fontFamily: outfit, fontWeight: 800, fontSize: '1.35rem', color: '#fff', marginBottom: 8 }}>Metal Slug Engine</h3>
-              <p style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.7)', lineHeight: 1.5, marginBottom: 14 }}>Custom 2D game engine in C++. Perlin Noise terrain, NEAT neural-net AI, FFT voice-launch trigger.</p>
-              <a href="https://github.com/Ahmad-Ali-Shah/Metal-Slug" target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ fontSize: '0.78rem', padding: '0.5rem 1.1rem' }}>
+              <h3 style={{ fontFamily: outfit, fontWeight: 800, fontSize: '1.35rem', color: '#fff', marginBottom: 8 }}>PaperTrail VCS</h3>
+              <p style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.7)', lineHeight: 1.5, marginBottom: 14 }}>Tracks document history, restores past versions, and searches files instantly.</p>
+              <a href="https://github.com/Ahmad-Ali-Shah/PaperTrail-VCS" target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ fontSize: '0.78rem', padding: '0.5rem 1.1rem' }}>
                 <GithubIcon size={12}/> GitHub Repository
               </a>
             </div>
@@ -475,13 +474,13 @@ export default function HeroIntro() {
               <div style={GLASS}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
                   <Activity size={14} color="#4ade80" />
-                  <span style={{ fontFamily: mono, fontSize: '10px', color: '#4ade80', textTransform: 'uppercase', letterSpacing: '0.2em' }}>Project 04 · Calculus</span>
+                  <span style={{ fontFamily: mono, fontSize: '10px', color: '#4ade80', textTransform: 'uppercase', letterSpacing: '0.2em' }}>Project 04 : 3D Web</span>
                 </div>
-                <h3 style={{ fontFamily: outfit, fontWeight: 800, fontSize: '1.35rem', color: '#fff', marginBottom: 8 }}>Solar Energy Optimization</h3>
-                <p style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.7)', lineHeight: 1.5, marginBottom: 14 }}>Photovoltaic multi-linear regression model (R²=0.9617). Gradient vectors &amp; triple-integral evaluation.</p>
+                <h3 style={{ fontFamily: outfit, fontWeight: 800, fontSize: '1.35rem', color: '#fff', marginBottom: 8 }}>Horizon Pro 3D</h3>
+                <p style={{ fontSize: '0.8rem', color: 'rgba(255,255,255,0.7)', lineHeight: 1.5, marginBottom: 14 }}>Smooth interactive 3D headphones storefront with instant finish switching.</p>
                 <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                  <a href="https://github.com/Ahmad-Ali-Shah/Solar-Energy-Optimization" target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ fontSize: '0.75rem', padding: '0.4rem 0.9rem' }}><GithubIcon size={12}/> GitHub</a>
-                  <a href="/assets/solar-energy-optimization-report.pdf" target="_blank" rel="noopener noreferrer" style={GHOST_BTN}><Download size={12}/> PDF Report</a>
+                  <a href="https://coil-head-phones3d.vercel.app" target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ fontSize: '0.75rem', padding: '0.4rem 0.9rem' }}><ExternalLink size={12}/> Live Demo</a>
+                  <a href="https://github.com/Ahmad-Ali-Shah/CoilHeadPhones3d" target="_blank" rel="noopener noreferrer" style={GHOST_BTN}><GithubIcon size={12}/> Code</a>
                 </div>
               </div>
 
