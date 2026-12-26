@@ -1,9 +1,7 @@
 'use client';
-import { useEffect, useRef, useState, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ExternalLink, Sparkles, Code, Cpu, Activity, Download, Send, CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ExternalLink, Sparkles, Code, Cpu, Activity, Send, CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
 import { GithubIcon } from './GithubIcon';
-import { useVisitor } from '@/contexts/VisitorContext';
 
 const TOTAL_FRAMES = 100;
 
@@ -45,62 +43,7 @@ CREATE TABLE public.engineers (
   focus       TEXT NOT NULL DEFAULT 'Systems, AI & Full-Stack'
 );`;
 
-function NamePrompt({ onSubmit }: { onSubmit: (n: string) => void }) {
-  const [val, setVal] = useState('');
-  const inputRef = useRef<HTMLInputElement>(null);
-  useEffect(() => { setTimeout(() => inputRef.current?.focus(), 200); }, []);
-  const go = () => { if (val.trim()) onSubmit(val.trim()); };
-
-  return (
-    <motion.div
-      className="name-overlay"
-      initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-    >
-      <motion.div
-        className="name-card"
-        initial={{ y: 40, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        exit={{ y: -20, opacity: 0 }}
-        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-      >
-        <p style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: '10px', letterSpacing: '0.45em', color: 'rgba(255,255,255,0.5)', textTransform: 'uppercase', marginBottom: 14 }}>
-          AHMAD ALI SHAH · PORTFOLIO
-        </p>
-        <h2 style={{ fontSize: '1.75rem', fontWeight: 800, color: '#ffffff', marginBottom: 8, fontFamily: 'Outfit, sans-serif' }}>
-          Welcome. Your name?
-        </h2>
-        <p style={{ fontSize: '0.85rem', color: 'rgba(255,255,255,0.55)', marginBottom: 22 }}>
-          I&apos;ll personalise your experience.
-        </p>
-        <div style={{ display: 'flex', gap: 10 }}>
-          <input
-            ref={inputRef}
-            className="name-input"
-            placeholder="Type your name…"
-            value={val}
-            onChange={e => setVal(e.target.value)}
-            onKeyDown={e => e.key === 'Enter' && go()}
-            maxLength={32}
-            style={{ flex: 1 }}
-          />
-          <button
-            onClick={go}
-            className="btn-primary"
-            style={{ opacity: val.trim() ? 1 : 0.35, flexShrink: 0 }}
-          >
-            Enter →
-          </button>
-        </div>
-      </motion.div>
-    </motion.div>
-  );
-}
-
 export default function HeroIntro() {
-  const { visitorName, nameSubmitted, submitName } = useVisitor();
-  const [showPrompt, setShowPrompt] = useState(false);
-  const [promptDone, setPromptDone] = useState(false);
-  
   const [progress, setProgress] = useState(0);
   const [smoothProgress, setSmoothProgress] = useState(0);
   const progressRef = useRef(0);
@@ -112,12 +55,6 @@ export default function HeroIntro() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const imagesRef = useRef<(HTMLImageElement | null)[]>(new Array(TOTAL_FRAMES).fill(null));
   const loadedRef = useRef<boolean[]>(new Array(TOTAL_FRAMES).fill(false));
-
-  const handleName = useCallback((n: string) => {
-    submitName(n);
-    setShowPrompt(false);
-    setPromptDone(true);
-  }, [submitName]);
 
   // Window scroll handler
   useEffect(() => {
@@ -204,11 +141,6 @@ export default function HeroIntro() {
     return () => cancelAnimationFrame(animId);
   }, []);
 
-  useEffect(() => {
-    const t = setTimeout(() => setShowPrompt(true), 1500);
-    return () => clearTimeout(t);
-  }, []);
-
   const submitFeedback = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!fbForm.message.trim()) return;
@@ -247,10 +179,6 @@ export default function HeroIntro() {
 
   return (
     <>
-      <AnimatePresence>
-        {showPrompt && !promptDone && <NamePrompt key="np" onSubmit={handleName} />}
-      </AnimatePresence>
-
       <div id="hero" style={{ height: '1000vh', width: '100%', position: 'relative', background: '#000' }}>
         <div style={{
           position: 'fixed', top: 0, left: 0,
@@ -296,45 +224,49 @@ export default function HeroIntro() {
             <h1 style={{
               fontFamily: outfit, fontWeight: 900,
               fontSize: 'clamp(3rem, 9vw, 6.5rem)', color: '#ffffff', margin: 0,
-              textShadow: '0 2px 60px rgba(0,0,0,0.98)', letterSpacing: '-0.01em',
+              textShadow: '0 4px 36px rgba(0,0,0,0.65), 0 2px 10px rgba(0,0,0,0.55)',
+              letterSpacing: '-0.02em', lineHeight: 1.05,
             }}>
               AHMAD ALI SHAH
             </h1>
             <p style={{
-              fontFamily: mono, fontSize: '11px',
-              letterSpacing: '0.45em', color: 'rgba(255,255,255,0.7)',
-              textTransform: 'uppercase', marginTop: 16,
+              fontFamily: mono, fontSize: 'clamp(10.5px, 1.15vw, 13px)', fontWeight: 600,
+              letterSpacing: '0.32em', color: 'rgba(255,255,255,0.94)',
+              textTransform: 'uppercase', marginTop: 18,
+              textShadow: '0 2px 18px rgba(0,0,0,0.85), 0 1px 4px rgba(0,0,0,0.9)',
             }}>
               Systems, AI &amp; Full-Stack Engineer · FAST-NUCES Islamabad
             </p>
             <p style={{
-              fontFamily: mono, fontSize: '10px',
-              color: 'rgba(255,255,255,0.35)', marginTop: 28, letterSpacing: '0.15em',
+              fontFamily: mono, fontSize: '11px', fontWeight: 500,
+              color: 'rgba(255,255,255,0.82)', marginTop: 26, letterSpacing: '0.2em',
+              textShadow: '0 2px 14px rgba(0,0,0,0.9)',
             }}>
-              Scroll down to explore
+              Scroll down to explore ↓
             </p>
           </div>
 
-          {/* BEAT 2: Walk (13-28%) — Positioned clean top center */}
+          {/* BEAT 2: Walk (13-28%) — Clean balanced two-line headline */}
           <div style={{
-            position: 'absolute', top: '12%', left: '50%', transform: 'translateX(-50%)',
-            zIndex: 10, width: '90%', maxWidth: '800px', textAlign: 'center',
+            position: 'absolute', top: '13%', left: '50%', transform: 'translateX(-50%)',
+            zIndex: 10, width: '92%', maxWidth: '880px', textAlign: 'center',
             pointerEvents: 'none', opacity: opWalk, transition: 'opacity 0.08s linear',
           }}>
-            {nameSubmitted && (
-              <p style={{
-                fontFamily: mono, fontSize: '0.85rem',
-                color: 'rgba(255,255,255,0.7)', marginBottom: 8, letterSpacing: '0.04em',
-              }}>
-                ↳ Welcome, {visitorName}.
-              </p>
-            )}
+            <p style={{
+              fontFamily: mono, fontSize: '11px', fontWeight: 600,
+              letterSpacing: '0.28em', color: 'rgba(255,255,255,0.9)',
+              textTransform: 'uppercase', marginBottom: 12,
+              textShadow: '0 2px 16px rgba(0,0,0,0.85)',
+            }}>
+              CS at FAST-NUCES · Vice Head of Web Dev at GDGoC
+            </p>
             <h2 style={{
               fontFamily: outfit, fontWeight: 800,
-              fontSize: 'clamp(1.6rem, 4vw, 2.8rem)', color: '#ffffff',
-              textShadow: '0 2px 40px rgba(0,0,0,0.98)', lineHeight: 1.2, margin: 0,
+              fontSize: 'clamp(1.6rem, 3.4vw, 2.6rem)', color: '#ffffff',
+              textShadow: '0 4px 28px rgba(0,0,0,0.78), 0 1px 6px rgba(0,0,0,0.85)',
+              lineHeight: 1.18, margin: 0, textWrap: 'balance',
             }}>
-              CS at FAST-NUCES · Vice Head of Web Dev at GDGoC · Building systems, AI tools, and modern web apps
+              Building systems, AI tools, and modern web apps.
             </h2>
           </div>
 
@@ -391,17 +323,17 @@ export default function HeroIntro() {
               <h3 style={{ fontFamily: outfit, fontWeight: 800, fontSize: '1.6rem', color: '#fff', marginBottom: 12 }}>GitHub Activity &amp; Repos</h3>
 
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.8rem', marginBottom: '1rem' }}>
-                <div style={{ background: 'rgba(255,255,255,0.05)', borderRadius: '0.65rem', padding: '0.8rem' }}>
-                  <p style={{ fontFamily: outfit, fontWeight: 900, fontSize: '1.5rem', color: '#fff', margin: 0 }}>13</p>
-                  <p style={{ fontFamily: mono, fontSize: '9px', color: 'rgba(255,255,255,0.5)', margin: 0 }}>Public Repos</p>
+                <div style={{ background: 'rgba(255,255,255,0.06)', borderRadius: '0.65rem', padding: '0.85rem 0.6rem', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
+                  <p style={{ fontFamily: outfit, fontWeight: 900, fontSize: '1.45rem', color: '#fff', margin: 0, lineHeight: 1.2 }}>13</p>
+                  <p style={{ fontFamily: mono, fontSize: '9.5px', color: 'rgba(255,255,255,0.55)', margin: '4px 0 0' }}>Public Repos</p>
                 </div>
-                <div style={{ background: 'rgba(255,255,255,0.05)', borderRadius: '0.65rem', padding: '0.8rem' }}>
-                  <p style={{ fontFamily: outfit, fontWeight: 900, fontSize: '1.5rem', color: '#fff', margin: 0 }}>439</p>
-                  <p style={{ fontFamily: mono, fontSize: '9px', color: 'rgba(255,255,255,0.5)', margin: 0 }}>Commits (1Y)</p>
+                <div style={{ background: 'rgba(255,255,255,0.06)', borderRadius: '0.65rem', padding: '0.85rem 0.6rem', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
+                  <p style={{ fontFamily: outfit, fontWeight: 900, fontSize: '1.45rem', color: '#fff', margin: 0, lineHeight: 1.2 }}>439</p>
+                  <p style={{ fontFamily: mono, fontSize: '9.5px', color: 'rgba(255,255,255,0.55)', margin: '4px 0 0' }}>Commits (1Y)</p>
                 </div>
-                <div style={{ background: 'rgba(255,255,255,0.05)', borderRadius: '0.65rem', padding: '0.8rem' }}>
-                  <p style={{ fontFamily: outfit, fontWeight: 900, fontSize: '1.5rem', color: '#fff', margin: 0 }}>C++ · Py · TS</p>
-                  <p style={{ fontFamily: mono, fontSize: '9px', color: 'rgba(255,255,255,0.5)', margin: 0 }}>Primary Stack</p>
+                <div style={{ background: 'rgba(255,255,255,0.06)', borderRadius: '0.65rem', padding: '0.85rem 0.6rem', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }}>
+                  <p style={{ fontFamily: outfit, fontWeight: 900, fontSize: '1.25rem', color: '#fff', margin: 0, lineHeight: 1.2, whiteSpace: 'nowrap' }}>C++ · Py · TS</p>
+                  <p style={{ fontFamily: mono, fontSize: '9.5px', color: 'rgba(255,255,255,0.55)', margin: '4px 0 0' }}>Primary Stack</p>
                 </div>
               </div>
 
